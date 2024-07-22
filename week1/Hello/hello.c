@@ -4,5 +4,5 @@
 int main(void)
 {
     string name = get_string("what is your name? \n");  //input
-    print("hello. %s\n", name);   //output
+    print("hello, %s\n", name);   //output
 }
