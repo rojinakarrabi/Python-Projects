@@ -9,4 +9,14 @@ int main(void)
     {
         height = get_int("enter height here: ");
     }
+    while(height < 1 || height > 8);
+
+    for (row = 0; row < height -1; row++)
+    {
+        for (space = 0; space < height -1; space++ )
+        {
+            printf(" ");
+        }
+        
+    }
 }
