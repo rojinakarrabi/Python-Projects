@@ -9,3 +9,6 @@ How do you know?: TODO
 sort3 uses: TODO
 
 How do you know?: TODO
+
+
+sort1:  0m0.357s
