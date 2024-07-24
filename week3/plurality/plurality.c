@@ -10,8 +10,7 @@ typedef struct
 {
     string name;
     int votes;
-}
-candidate;
+} candidate;
 
 // Array of candidates
 candidate candidates[MAX];
@@ -66,12 +65,12 @@ int main(int argc, string argv[])
 // Update vote totals given a new vote
 bool vote(string name)
 {
-    //checks for all names of candidates
+    // checks for all names of candidates
     for (int i = 0; i < candidate_count; i++)
     {
         if (strcmp(name, candidates[i].name) == 0)
         {
-            candidates[i].votes ++;
+            candidates[i].votes++;
             return true;
         }
     }
@@ -82,7 +81,7 @@ bool vote(string name)
 void print_winner(void)
 {
     int most_votes = 0;
-    //Search for the candidate with the most votes
+    // Search for the candidate with the most votes
     for (int i = 0; i < candidate_count; i++)
     {
         if (candidates[i].votes >= most_votes)
@@ -90,7 +89,7 @@ void print_winner(void)
             most_votes = candidates[i].votes;
         }
     }
-    //Print the winners
+    // Print the winners
     for (int i = 0; i < candidate_count; i++)
     {
         if (candidates[i].votes == most_votes)
@@ -100,4 +99,3 @@ void print_winner(void)
     }
     return;
 }
-
