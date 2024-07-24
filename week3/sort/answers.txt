@@ -10,11 +10,17 @@ sort3 uses: TODO
 
 How do you know?: TODO
 
-
+//reversed
 sort1:  0m0.357s
 sort2:  0m0.117s
 sort3:  0m0.154s
-//
+
+//random
 real    0m0.268s
 real    0m0.093s
+real    0m0.130s
+
+//sorted
+real    0m0.081s
+real    0m0.060s
 real    0m0.130s
