@@ -1,5 +1,5 @@
-#include <math.h>
 #include "helpers.h"
+#include <math.h>
 
 int cap255(int color);
 
@@ -16,10 +16,7 @@ void grayscale(int height, int width, RGBTRIPLE image[height][width])
             originalGreen = image[i][j].rgbtGreen;
             originalBlue = image[i][j].rgbtBlue;
 
-            averageColors = round((originalRed +
-                                   originalGreen +
-                                   originalBlue) /
-                                  3.0);
+            averageColors = round((originalRed + originalGreen + originalBlue) / 3.0);
 
             image[i][j].rgbtRed = averageColors;
             image[i][j].rgbtGreen = averageColors;
@@ -41,17 +38,11 @@ void sepia(int height, int width, RGBTRIPLE image[height][width])
             originalGreen = image[i][j].rgbtGreen;
             originalBlue = image[i][j].rgbtBlue;
 
-            sephiaRed = round(.393 * originalRed +
-                              .769 * originalGreen +
-                              .189 * originalBlue);
+            sephiaRed = round(.393 * originalRed + .769 * originalGreen + .189 * originalBlue);
 
-            sephiaGreen = round(.349 * originalRed +
-                                .686 * originalGreen +
-                                .168 * originalBlue);
+            sephiaGreen = round(.349 * originalRed + .686 * originalGreen + .168 * originalBlue);
 
-            sephiaBlue = round(.272 * originalRed +
-                               .534 * originalGreen +
-                               .131 * originalBlue);
+            sephiaBlue = round(.272 * originalRed + .534 * originalGreen + .131 * originalBlue);
 
             sephiaRed = cap255(sephiaRed);
             sephiaGreen = cap255(sephiaGreen);
@@ -126,9 +117,9 @@ void blur(int height, int width, RGBTRIPLE image[height][width])
                 }
             }
 
-            image[i][j].rgbtRed = (int)round(sumRed / count);
-            image[i][j].rgbtGreen = (int)round(sumGreen / count);
-            image[i][j].rgbtBlue = (int)round(sumBlue / count);
+            image[i][j].rgbtRed = (int) round(sumRed / count);
+            image[i][j].rgbtGreen = (int) round(sumGreen / count);
+            image[i][j].rgbtBlue = (int) round(sumBlue / count);
         }
     }
 }
