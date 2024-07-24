@@ -3,5 +3,10 @@
 
 int main(void)
 {
-    int height,row,
+    int height,row,column,space;
+
+    do
+    {
+        height = get_int("enter height here: ");
+    }
 }
