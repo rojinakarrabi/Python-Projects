@@ -1,7 +1,7 @@
 #include <cs50.h>
+#include <math.h>
 #include <stdio.h>
 #include <string.h>
-#include <math.h>
 
 // Max voters and candidates
 #define MAX_VOTERS 100
@@ -16,8 +16,7 @@ typedef struct
     string name;
     int votes;
     bool eliminated;
-}
-candidate;
+} candidate;
 
 // Array of candidates
 candidate candidates[MAX_CANDIDATES];
@@ -151,7 +150,7 @@ void tabulate(void)
             int candidate = preferences[voter][rank];
             if (candidates[candidate].eliminated)
             {
-                rank ++;
+                rank++;
             }
             else
             {
@@ -167,7 +166,7 @@ void tabulate(void)
 bool print_winner(void)
 {
     int majority_votes = round(voter_count / 2);
-    for (int candidate = 0; candidate < candidate_count; candidate ++)
+    for (int candidate = 0; candidate < candidate_count; candidate++)
     {
         if (candidates[candidate].votes > majority_votes)
         {
