@@ -1,26 +1,11 @@
-sort1 uses: TODO
+sort1 uses: Bubble sort
 
-How do you know?: TODO
+How do you know?: When the file is sorted the algorithm takes almost the same time as the merge sort but with the other files the time is much bigger.
 
-sort2 uses: TODO
+sort2 uses: Merge Sort
 
-How do you know?: TODO
+How do you know?: Is the most efficient with lowers execution times than the others moreover the execution time is bigger with the files in reverse order because the algorithm has to sort more values.
 
-sort3 uses: TODO
+sort3 uses: Selection sort
 
-How do you know?: TODO
-
-//reversed
-sort1:  0m0.357s
-sort2:  0m0.117s
-sort3:  0m0.154s
-
-//random
-real    0m0.268s
-real    0m0.093s
-real    0m0.130s
-
-//sorted
-real    0m0.081s
-real    0m0.060s
-real    0m0.130s
+How do you know?:  The execution time on this algorithm is identical no matter the file to be sorted what indicates that the algorithm takes the same number of steps.
