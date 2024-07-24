@@ -19,7 +19,8 @@ int main(int argc, char *argv[])
 
     while (fread(buffer, sizeof(unsigned char), 512, card) == 512)
     {
-        if (buffer[0] == 0xff && buffer[1] == 0xd8 && buffer[2] == 0xff && (buffer[3] & 0xf0) == 0xe0)
+        if (buffer[0] == 0xff && buffer[1] == 0xd8 && buffer[2] == 0xff &&
+            (buffer[3] & 0xf0) == 0xe0)
         {
             if (photoCount == 1)
             {
@@ -43,7 +44,6 @@ int main(int argc, char *argv[])
             fwrite(buffer, 1, 512, imageFile);
             fclose(imageFile);
         }
-
     }
     free(buffer);
     printf("contagem = %i\n", photoCount);
