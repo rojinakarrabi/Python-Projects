@@ -1,6 +1,6 @@
-#include <stdio.h>
 #include <cs50.h>
 #include <math.h>
+#include <stdio.h>
 
 int main(void)
 {
@@ -15,43 +15,43 @@ int main(void)
     bool amex_start;
     bool mastercard_start;
 
-    //Get the card number
+    // Get the card number
     card_number = get_long("What's is you credit card card_number? ");
-    //Run the loop while there are numbers on the card
+    // Run the loop while there are numbers on the card
     while (card_number != 0)
     {
-        //Get the last digit
+        // Get the last digit
         get_digit = card_number % 10;
 
-        //Separete the other digits
+        // Separete the other digits
         if (count_digits % 2 != 0)
         {
-            //Multiply the other digit by two
+            // Multiply the other digit by two
             other_digit = get_digit * 2;
 
-            //If the multiplication gets 2 digits than sum the digits
-            other_sum += (other_digit % 100 == 0) ? other_digit :
-                         other_digit % 10 + other_digit / 10;
+            // If the multiplication gets 2 digits than sum the digits
+            other_sum +=
+                (other_digit % 100 == 0) ? other_digit : other_digit % 10 + other_digit / 10;
         }
         else
         {
-            //Sum of the digits that weren’t multiplied by 2
+            // Sum of the digits that weren’t multiplied by 2
             checksum += get_digit;
         }
-        //Get's the start number
+        // Get's the start number
         if (card_number / 100 == 0 && start_number == 0)
         {
             start_number = card_number;
         }
 
-        //Eliminate the last digit from the card numbem then increment the count
+        // Eliminate the last digit from the card numbem then increment the count
         card_number = card_number / 10;
         count_digits++;
     }
-    //Get checksum las digit
+    // Get checksum las digit
     checksum = (checksum + other_sum) % 10;
 
-    //Check the condition for each card then print
+    // Check the condition for each card then print
     visa_digits = count_digits == 13 || count_digits == 16;
 
     amex_start = start_number == 34 || start_number == 37;
