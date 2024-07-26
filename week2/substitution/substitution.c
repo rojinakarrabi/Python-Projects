@@ -1,31 +1,28 @@
-#include <stdio.h>
 #include <cs50.h>
 #include <ctype.h>
-#include <string.h>
+#include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
 
 int test_arguments(int arguments, string key[]);
 int encipher(string plaintext, string key);
 
-
 int main(int argc, string argv[])
 {
-    //Call the function responsible to test the arguments
+    // Call the function responsible to test the arguments
     if (test_arguments(argc, argv))
     {
         return 1;
     }
     else
     {
-        //Encipher the text
+        // Encipher the text
         string key = argv[1];
         string text = get_string("plaintext: ");
         // encipher(text, key);
         return encipher(text, key);
     }
-
 }
-
 
 int test_arguments(int arguments, string key[])
 {
@@ -59,7 +56,6 @@ int test_arguments(int arguments, string key[])
     }
     return 0;
 }
-
 
 int encipher(string text, string key)
 {
