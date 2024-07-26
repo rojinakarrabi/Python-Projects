@@ -1,9 +1,9 @@
 // Criptografa um texto de acordo com uma chave dada que consiste de um rearranjo do alfabeto.
 
 #include <cs50.h>
+#include <ctype.h>
 #include <stdio.h>
 #include <string.h>
-#include <ctype.h>
 
 int main(int argc, string argv[])
 {
@@ -55,18 +55,22 @@ int main(int argc, string argv[])
         // Caso a chave seja válida, insere no texto criptografado as letras correspondentes.
         else
         {
-            //Declara as variáveis para perguntar ao usuário o texto, confere o tamanho do texto e declara a lista do texto criptografado.
+            // Declara as variáveis para perguntar ao usuário o texto, confere o tamanho do texto e
+            // declara a lista do texto criptografado.
             string plaintext = get_string("plaintext:  ");
             int lenPlain = strlen(plaintext);
             char ciphertext[lenPlain];
 
-            // Repete o processo de acordo com o tamanho do texto inserido para criptografar cada letra.
+            // Repete o processo de acordo com o tamanho do texto inserido para criptografar cada
+            // letra.
             for (i = 0; i <= lenPlain; i++)
             {
-                // Se for uma letra checa se é maiúscula ou minúscula e substitui pela correspondente na chave inserida anteriormente.
+                // Se for uma letra checa se é maiúscula ou minúscula e substitui pela
+                // correspondente na chave inserida anteriormente.
                 if (isalpha(plaintext[i]))
                 {
-                    // Repete o processo 26 vezes (tamanho do alfabeto), para comparar letras e encontrar a letra criptografada correspondente.
+                    // Repete o processo 26 vezes (tamanho do alfabeto), para comparar letras e
+                    // encontrar a letra criptografada correspondente.
                     for (j = 0; j < 26; j++)
                     {
                         if (plaintext[i] == alphabet[j])
