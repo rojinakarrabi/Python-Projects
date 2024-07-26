@@ -1,0 +1,8 @@
+Write a SQL query to list the names of all songs in the database.
+Write a SQL query to list the names of all songs in increasing order of tempo.
+Write a SQL query to list the names of the top 5 longest songs, in descending orders of length
+Write a SQL query to list the names of any songs that have danceability, energy, and valence greater than 0.75.
+Write a SQL query that returns the average energy of all the songs.
+Write a SQL query that lists the names of songs that are by Post Malone.
+Write a SQL query that returns the average energy of songs that are by Drake.
+Write a SQL query that lists the names of songs that feature other artists.
