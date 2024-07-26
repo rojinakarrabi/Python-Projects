@@ -40,3 +40,5 @@ def index():
         temp = db.execute('SELECT name,day,month from birthdays')
 
         return render_template("index.html",names=temp)
+
+
