@@ -1,7 +1,6 @@
-"""
-https://cs50.harvard.edu/x/2023/labs/9/
-"""
+import os
 
+# Import the Flask Framework
 from cs50 import SQL
 from flask import Flask, flash, jsonify, redirect, render_template, request, session
 
@@ -15,32 +14,21 @@ app.config["TEMPLATES_AUTO_RELOAD"] = True
 db = SQL("sqlite:///birthdays.db")
 
 
-@app.after_request
-def after_request(response):
-    """Ensure responses aren't cached"""
-    response.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
-    response.headers["Expires"] = 0
-    response.headers["Pragma"] = "no-cache"
-    return response
-
-
 @app.route("/", methods=["GET", "POST"])
 def index():
+    # User reached route via POST (as by submitting a form via POST)
     if request.method == "POST":
-
         # Add the user's entry into the database
-        first_name = request.form.get("first_name")
-        last_name = request.form.get("last_name")
-        day = request.form.get("day")
+        name = request.form.get("name")
         month = request.form.get("month")
-        year = request.form.get("year")
-
-        db.execute("INSERT INTO birthdays (first_name, last_name, day, month, year) VALUES (?, ?, ?, ?, ?)", first_name, last_name, day, month, year)
+        day = request.form.get("day")
+        db.execute(
+            "INSERT INTO birthdays (name, month, day) VALUES(?, ?, ?)", name, month, day)
 
         return redirect("/")
 
+    # User reached route via GET (as by clicking a link or via redirect)
     else:
         # Display the entries in the database on index.html
-        birthdays = db.execute("SELECT * FROM birthdays")
-
-        return render_template("index.html", birthdays=birthdays)
+        notes = db.execute("SELECT * FROM birthdays")
+        return render_template("index.html", notes=notes)
