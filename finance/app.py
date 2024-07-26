@@ -33,12 +33,14 @@ db.execute("""
     )
 """)
 
+
 @app.after_request
 def after_request(response):
     response.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
     response.headers["Expires"] = 0
     response.headers["Pragma"] = "no-cache"
     return response
+
 
 @app.route("/")
 @login_required
@@ -60,6 +62,7 @@ def index():
         total_portfolio_value += holding["total_value"]
     return render_template("index.html", user_cash=user_cash, holdings=holdings, total_portfolio_value=total_portfolio_value)
 
+
 @app.route("/login", methods=["GET", "POST"])
 def login():
     session.clear()
@@ -75,6 +78,7 @@ def login():
         return redirect("/")
     else:
         return render_template("login.html")
+
 
 @app.route("/register", methods=["GET", "POST"])
 def register():
@@ -97,6 +101,7 @@ def register():
     else:
         return render_template("register.html")
 
+
 @app.route("/quote", methods=["GET", "POST"])
 @login_required
 def quote():
@@ -109,6 +114,7 @@ def quote():
         return render_template("quoted.html", quote=quote_result)
     else:
         return render_template("quote.html")
+
 
 @app.route("/buy", methods=["GET", "POST"])
 @login_required
@@ -133,10 +139,11 @@ def buy():
             return apology("insufficient funds", 400)
         db.execute("UPDATE users SET cash = cash - ? WHERE id = ?", total_cost, session["user_id"])
         db.execute("INSERT INTO history (user_id, symbol, shares, price) VALUES (?, ?, ?, ?)",
-                    session["user_id"], quote_result["symbol"], shares, quote_result["price"])
+                   session["user_id"], quote_result["symbol"], shares, quote_result["price"])
         return redirect("/")
     else:
         return render_template("buy.html")
+
 
 @app.route("/sell", methods=["GET", "POST"])
 @login_required
@@ -164,9 +171,10 @@ def sell():
         if not user_holdings or user_holdings[0]["total_shares"] < shares:
             return apology("insufficient shares to sell", 400)
         total_sale_value = shares * quote_result["price"]
-        db.execute("UPDATE users SET cash = cash + ? WHERE id = ?", total_sale_value, session["user_id"])
+        db.execute("UPDATE users SET cash = cash + ? WHERE id = ?",
+                   total_sale_value, session["user_id"])
         db.execute("INSERT INTO history (user_id, symbol, shares, price) VALUES (?, ?, ?, ?)",
-                    session["user_id"], quote_result["symbol"], -shares, quote_result["price"])
+                   session["user_id"], quote_result["symbol"], -shares, quote_result["price"])
         return redirect("/")
     else:
         symbols = db.execute("""
@@ -177,6 +185,7 @@ def sell():
             HAVING SUM(shares) > 0
         """, session["user_id"])
         return render_template("sell.html", holdings=symbols)
+
 
 @app.route("/history")
 @login_required
@@ -190,6 +199,7 @@ def history():
         quote_result = lookup(transaction["symbol"])
         transaction["name"] = quote_result["name"]
     return render_template("history.html", transactions=transactions)
+
 
 @app.route("/logout")
 def logout():
