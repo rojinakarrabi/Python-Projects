@@ -1,8 +1,7 @@
 import os
+
 from cs50 import SQL
 from flask import Flask, flash, jsonify, redirect, render_template, request, session
-
-
 
 # Configure application
 app = Flask(__name__)
@@ -14,31 +13,29 @@ app.config["TEMPLATES_AUTO_RELOAD"] = True
 db = SQL("sqlite:///birthdays.db")
 
 
-@app.after_request
-def after_request(response):
-    """Ensure responses aren't cached"""
-    response.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
-    response.headers["Expires"] = 0
-    response.headers["Pragma"] = "no-cache"
-    return response
-
-
 @app.route("/", methods=["GET", "POST"])
 def index():
+
     if request.method == "POST":
-        name =  request.form.get('Name')
-        month =  request.form.get('Month')
-        day =  request.form.get('Day')
-
-        # TODO: Add the user's entry into the database
-        db.execute('INSERT INTO birthdays (name,month,day) VALUES (?,?,?)',name,month,day)
-        return redirect("/")
-
+        message = ""
+        name = request.form.get("name")
+        month = request.form.get("month")
+        day = request.form.get("day")
+        if not name:
+            message = "Missing name"
+        elif not month:
+            message = "Missing month"
+        elif not day:
+            message = "Missing day"
+        else:
+            db.execute(
+                "INSERT INTO birthdays (name, month, day) VALUES(?, ?,?)",
+                name,
+                month,
+                day,
+            )
+        birthdays = db.execute("SELECT * FROM birthdays")
+        return render_template("index.html", message=message, birthdays=birthdays)
     else:
-
-        # TODO: Display the entries in the database on index.html
-        temp = db.execute('SELECT name,day,month from birthdays')
-
-        return render_template("index.html",names=temp)
-
-
+        birthdays = db.execute("SELECT * FROM birthdays")
+        return render_template("index.html", birthdays=birthdays)
