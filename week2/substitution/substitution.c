@@ -1,108 +1,95 @@
-#include <stdio.h>
-#include <cs50.h> // to get plain text
-#include <string.h> // for strlen()
-#include <ctype.h> // for string operation upper, lower
+#include <cs50.h>
 
-void Do_substitute(); // for further substitute
-void alpha_arr_val(char pos, string key);
-// to get the alphabet array value of each plain text element (ex:plaintext = h|alphabet array = 8 {a=0, b=1 .....z=26})
+    #include <stdio.h>
 
-int main(int argc, string argv[])
+    #include <ctype.h>
+
+    #include <string.h>
+
+    int main(int argc, string argv[])
+
+   {
+        string alphabet= "abcdefghijklmnopqrstuvwxyz";
+
+if(argc != 2)
 {
-    if (argc == 2) // number of commands in terminal
+    printf("missing/more than 1 command-line argument\n");
+    return 1;
+}
+
+//check if there are 26 characters
+int a= strlen(argv[1]);
+
+if(a!=26)
+{
+    printf("key must contain 26 characters\n");
+    return 1;
+}
+
+
+//Check if characters are all alphabetic
+for(int i=0, n=strlen(argv[1]); i<n; i++)
+{
+    if(!isalpha(argv[1][i]))
     {
-        if (strlen(argv[1]) == 26)
-        {
-            for (int i = 0; i < strlen(argv[1]) ; i++) // checking each element of string
-            {
-
-                if (! isalpha(argv[1][i])) // if contain non-alphabet
-                {
-                    printf("Key must contain 26 characters.\n");
-                    return 1;
-                }
-
-                for (int j = i + 1 ; j < strlen(argv[1]) ; j++) // checking to the next element of arg[i]
-                {
-
-                    if (toupper(argv[1][j]) == toupper(argv[1][i])) // checking repeated element
-                    {
-                        printf("Key must not contain repeated alphabets.\n");
-                        return 1;
-                    }
-                }
-            }
-
-            Do_substitute(argv[1]);
-
-        }
-        else
-        {
-            printf("Key must contain 26 characters.\n");
-            return 1;
-        }
-
-    }
-    else
-    {
-        printf("Usage: ./substitution key\n");
+        printf("only alphabetic characters allowed\n");
         return 1;
     }
 
-    return 0;
+    //check if each letter appear only once
+
+    for(int j=1; j<n; j++)
+    {
+        if(argv[1][i]==argv[1][j])
+        {
+            printf("repeated alphabets not allowed\n");
+            return 1;
+        }
+        }
 }
 
 
-void Do_substitute(string key)
+//prompt user for plaintext
+
+string b= get_string("plaintext: \n");
+
+int m=strlen(b);
+
+char ciphertxt[m+1];
+
+
+//find out the alphabetical position of each character in string b (i.e character c in string b has alphabetical position of 3)
+
+for(int k=0; k<m; k++)
 {
-    string p = get_string("plaintext: ");
-
-    printf("ciphertext: ");
-
-    for (int i = 0; i < strlen(p); i++)
+    for(int p=0, q=strlen(alphabet); p<q; p++)
     {
-        if (isalpha(p[i])) // checking p[i] is alphabet
+        if(b[k]==alphabet[p])
         {
-            char x = p[i];
-            if (islower(p[i]))
-            {
-                alpha_arr_val(tolower(x), key); // passing p[i] in lower-case
-            }
-            else
-            {
-                alpha_arr_val(toupper(x), key); // passing p[i] in UPPER-CASE
-            }
+            ciphertxt[k]= tolower(argv[1][p]);
 
-
-        }
-        else
-        {
-            printf("%c", p[i]); // print the element as it is (such as space | , | special characters | ? | etc...)
-        }
+            break;
     }
 
-    printf("\n");
-
-}
-void alpha_arr_val(char pos, string key) // passing p[i] and upper/lower(alpha array)
-{
-    string alpha = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"; // alphabet array
-
-    for (int i = 0; i < strlen(alpha); i++) // accessing each element in alpha array
+    else if(b[k]==(alphabet[p]-32))
     {
-        if (islower(pos)) // p[i] is lower
-        {
-            if (pos == tolower(alpha[i]))
-            {
-                printf("%c", tolower(key[i]));
-            }
-        }
-        else // for UPPERCASE // p[i] is upper
-        {
-            if (pos == toupper(alpha[i]))
-            {
-                printf("%c", toupper(key[i]));
-            }
-        }
+        ciphertxt[k]= toupper(argv[1][p]);
+        break;
     }
+
+    else
+    {
+        ciphertxt[k]= b[k];
+    }
+
 }
+
+    }
+
+    ciphertxt[m]='\0';
+
+    //print ciphertext
+
+printf("ciphertext: %s\n", ciphertxt);
+return 0;
+    }
