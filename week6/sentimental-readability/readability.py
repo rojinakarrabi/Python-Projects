@@ -3,7 +3,6 @@ import re
 from cs50 import get_string
 
 def main():
-
     text = get_string("Text: ")
 
     letters = len(re.findall('[a-zA-Z]', text))
@@ -36,4 +35,3 @@ def print_grade(index):
 
 
 main()
-
