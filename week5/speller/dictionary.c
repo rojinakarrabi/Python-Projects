@@ -1,11 +1,11 @@
 // Implements a dictionary's functionality
 
+#include <ctype.h>
 #include <stdbool.h>
-#include <strings.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include <ctype.h>
+#include <strings.h>
 
 #include "dictionary.h"
 
@@ -14,8 +14,7 @@ typedef struct node
 {
     char word[LENGTH + 1];
     struct node *next;
-}
-node;
+} node;
 
 // Number of buckets in hash table
 const unsigned int N = 5381;
@@ -47,7 +46,7 @@ bool check(const char *word)
 }
 
 // Hashes word to a number
-//djb2 from http://www.cse.yorku.ca/~oz/hash.html reported by dan bernstein
+// djb2 from http://www.cse.yorku.ca/~oz/hash.html reported by dan bernstein
 unsigned int hash(const char *word)
 {
     unsigned long hash = 5381;
@@ -78,9 +77,8 @@ bool load(const char *dictionary)
                 n->next = table[hashCode];
                 table[hashCode] = n;
                 // free(n);
-                dictionaryWords ++;
+                dictionaryWords++;
             }
-
         }
         fclose(dic);
     }
