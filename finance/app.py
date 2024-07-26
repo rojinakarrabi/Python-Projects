@@ -32,12 +32,15 @@ db.execute("""
         FOREIGN KEY(user_id) REFERENCES users(id)
     )
 """)
+
+
 @app.after_request
 def after_request(response):
     response.headers["Cache-Control"] = "no-cache, no-store, must-revalidate"
     response.headers["Expires"] = 0
     response.headers["Pragma"] = "no-cache"
     return response
+
 
 @app.route("/")
 @login_required
@@ -59,6 +62,7 @@ def index():
         total_portfolio_value += holding["total_value"]
     return render_template("index.html", user_cash=user_cash, holdings=holdings, total_portfolio_value=total_portfolio_value)
 
+
 @app.route("/login", methods=["GET", "POST"])
 def login():
     session.clear()
@@ -74,6 +78,7 @@ def login():
         return redirect("/")
     else:
         return render_template("login.html")
+
 
 @app.route("/register", methods=["GET", "POST"])
 def register():
@@ -96,6 +101,7 @@ def register():
     else:
         return render_template("register.html")
 
+
 @app.route("/quote", methods=["GET", "POST"])
 @login_required
 def quote():
@@ -108,6 +114,7 @@ def quote():
         return render_template("quoted.html", quote=quote_result)
     else:
         return render_template("quote.html")
+
 
 @app.route("/buy", methods=["GET", "POST"])
 @login_required
@@ -136,6 +143,7 @@ def buy():
         return redirect("/")
     else:
         return render_template("buy.html")
+
 
 @app.route("/sell", methods=["GET", "POST"])
 @login_required
@@ -177,6 +185,8 @@ def sell():
             HAVING SUM(shares) > 0
         """, session["user_id"])
         return render_template("sell.html", holdings=symbols)
+
+
 @app.route("/history")
 @login_required
 def history():
@@ -189,6 +199,8 @@ def history():
         quote_result = lookup(transaction["symbol"])
         transaction["name"] = quote_result["name"]
     return render_template("history.html", transactions=transactions)
+
+
 @app.route("/logout")
 def logout():
     session.clear()
